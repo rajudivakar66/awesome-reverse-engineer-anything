@@ -8,7 +8,7 @@
 
 **[按被替代的软件找项目](docs/by-app.zh-CN.md)** · **[REA 说法核实](docs/is-it-rea.zh-CN.md)** · **[REA 到底有没有用：对照实验](#rea-到底有没有用对照实验)** · **[本周新增](docs/new-this-week.zh-CN.md)** · **[投稿案例](https://github.com/AIshihzong/awesome-reverse-engineer-anything/issues/new?template=case.yml)**
 
-"REA" 原指 [morluto/rea](https://github.com/morluto/rea)（Reverse Engineer Anything），一个开源 MCP Server + CLI（npm 包 `rea-agents`，2026-10-26 时 38.5 万+ Star），让 Claude Code、Codex 等编码 Agent 在**没有源码**的情况下检查原生二进制、Electron 应用、.NET 程序集、APK、固件和网站，解释功能如何实现、给出证据，再在你自己的项目里重建。它本身不做反编译，而是把 Hopper / Ghidra / IDA / JADX 等现有工具编排给 Agent 使用。
+"REA" 原指 [morluto/rea](https://github.com/morluto/rea)（Reverse Engineer Anything），一个开源 MCP Server + CLI（npm 包 `rea-agents`，2026-11-29 时 48.2 万+ Star），让 Claude Code、Codex 等编码 Agent 在**没有源码**的情况下检查原生二进制、Electron 应用、.NET 程序集、APK、固件和网站，解释功能如何实现、给出证据，再在你自己的项目里重建。它本身不做反编译，而是把 Hopper / Ghidra / IDA / JADX 等现有工具编排给 Agent 使用。
 
 现在 "REA" 也常被用来泛指整股浪潮：AI Agent 逆向并重建闭源软件，无论用的是 REA，还是 Claude Code / Codex 加 Ghidra / IDA MCP。本列表收录这股浪潮，标明每个案例实际用了什么工具。
 
@@ -19,7 +19,7 @@
 - `重写`：clean-room 重写，没有逆向证据。
 - `待核实`：暂时无法核实。
 
-> 本列表中的数据与链接核对于 2026-10-21，REA 星数和此后新增的条目更新于 2026-10-26。REA 及其周边项目每周都在变化，引用某个数字前请先看它旁边的日期。
+> 本列表中的数据与链接核对于 2026-10-21，REA 星数和此后新增的条目更新于 2026-10-26；REA 与 PhotoCraft 的星数以及 `待核实` 条目于 2026-11-29 复核。REA 及其周边项目每周都在变化，引用某个数字前请先看它旁边的日期。
 
 ## 先看这些
 
@@ -112,7 +112,7 @@
 - [AdamLinCodes/AdamTerm](https://github.com/AdamLinCodes/AdamTerm) - `REA` 用 REA 研究 Ghostty 后做的极简 macOS 终端，基于 SwiftTerm。仓库未附许可证。
 - [JimLiu/baocut](https://github.com/JimLiu/baocut) - `REA` 宝玉（[@dotey](https://x.com/dotey/status/2109151666020794711)）用 REA 分析 Claude Slides 的网页前端，再用 Claude Code 重写编辑器。README 未提 REA，REA 的说明在作者帖子里。仓库是 **source-available（BaoCut Community License 1.0），不是开源协议**。
 - [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) - `REA` 逆向 Axure RP 的 `.rp` 原型文件格式，提供 CLI 和 MCP，让 AI 读写原型。REA 的使用说明在作者回复中，README 未提。目前只在 macOS 和 Axure RP 11 上验证过。MIT。
-- [wquguru/cameo](https://github.com/wquguru/cameo) - `待核实` 链接的仓库是作者自己开发的原创桌面宠物应用，不是 REA 的产出。据作者的后续帖子，REA 用于产出伪代码，再由 Claude Code 还原交互，但重建源码未公开。
+- [wquguru/cameo](https://github.com/wquguru/cameo) - `待核实` 链接的仓库是作者自己开发的原创桌面宠物应用，不是 REA 的产出。据作者的后续帖子，REA 用于产出伪代码，再由 Claude Code 还原交互，但重建源码未公开。链接的仓库于 2026-11-29 复核，仍是原创应用。
 - [lxistired/ledger-reborn](https://github.com/lxistired/ledger-reborn) - `REA` 用 REA 研究 QuickBooks Desktop for Mac 2024 试用版后，独立实现的本地记账应用，有早期预览版。REA 的说明见 [REA 讨论 #2198](https://github.com/morluto/rea/discussions/2198)。MIT。
 - [KarlssonChristoffer/DiskLens](https://github.com/KarlssonChristoffer/DiskLens) - `REA` 仿 WinDirStat 的 Windows 11 磁盘分析工具，由 Claude Code 编写。作者先用 REA 研究了已安装的 WinDirStat 2.5.0 二进制。作者称代码未经审阅，视为实验性项目。协议为 GPL-3.0-or-later：`crates/core/src/treemap.rs` 与 `palette.rs` 直接移植了 WinDirStat 2.5.0 的 GPL-2.0-or-later 代码，因此这是 GPL 衍生作品而非 clean-room 复原，README 本身也是这么写的。
 - [yazzang-homelab/blender-agent-sdk](https://github.com/yazzang-homelab/blender-agent-sdk) - `REA` 纯 Python SDK，让 AI Agent 直接驱动 Blender，不走 MCP。设计依据是用 REA + Ghidra 对剥离后的 174 MB Blender 5.2.2 二进制做的完整分析，约 70 分钟处理了 301,393 个函数，结果再与 v5.2.2 源码交叉核对。GPL-3.0-or-later。
@@ -121,7 +121,7 @@
 
 ### 硬件、协议与驱动
 
-- [a-funk/open-appleremote](https://github.com/a-funk/open-appleremote) - `待核实` 让初代 Apple TV Siri Remote 在 Linux 上通过蓝牙工作。纯 Python 标准库，MIT。README 和原帖都没有说明使用了哪种工具，不能判定为 REA 或其他 AI 工具。
+- [a-funk/open-appleremote](https://github.com/a-funk/open-appleremote) - `待核实` 让初代 Apple TV Siri Remote 在 Linux 上通过蓝牙工作。纯 Python 标准库，MIT。README 和原帖都没有说明使用了哪种工具（README 于 2026-11-29 复核），不能判定为 REA 或其他 AI 工具。
 - [grisuno/VSL-DSP](https://github.com/grisuno/VSL-DSP) - `REA（部分）` PreSonus AudioBox VSL 系列声卡的 Linux 内核模块。仓库创建于 REA 出现之前。部分 DSP 改进的厂商参考结论（如增益寄存器与 -144 dB 底噪）借助 LazyOwn 的 `rea` 插件得出，并非整个协议分析都由 REA 完成。GPL-3.0。
 - [Slyvan25/OpenGHub](https://github.com/Slyvan25/OpenGHub) - `手工逆向` Linux 原生的罗技 G HUB 替代品，通过 HID++ 2.0 协议直接与外设通信。README 和代码中没有 AI 或 REA 的说明；逆向依据是抓包和设备文档，见仓库 `docs/lighting.md`。MIT。
 - [cudanexus/vd-streamer-linux](https://github.com/cudanexus/vd-streamer-linux) - `REA` 用 Claude Code + REA 分析 Virtual Desktop Streamer 的官方安装包，复用协议库、替换 macOS 平台层，做出 Linux 版。README 写明尚未在真实头显上验证，只测试过模拟头显。MIT。
@@ -141,7 +141,7 @@
 
 这些项目与 REA 同期在 X 和 GitHub 上走红。它们的 README 没有写明使用了 REA，收录在这里作为背景参考。
 
-- [storytold/photocraft](https://github.com/storytold/photocraft) - `重写` ArtCraft 社区用 Rust 重写的 Photoshop 式图像编辑器，README 称"clean-room：只根据公开规格和观察到的行为实现"，目前是早期 alpha。Star 数 5.9 万，双协议 MIT OR Apache-2.0。
+- [storytold/photocraft](https://github.com/storytold/photocraft) - `重写` ArtCraft 社区用 Rust 重写的 Photoshop 式图像编辑器，README 称"clean-room：只根据公开规格和观察到的行为实现"，目前是早期 alpha。Star 数 7.86 万（2026-11-29），双协议 MIT OR Apache-2.0。
 - [storytold/wordcraft](https://github.com/storytold/wordcraft)、[gridcraft](https://github.com/storytold/gridcraft)、[vectorcraft](https://github.com/storytold/vectorcraft)、[filmcraft](https://github.com/storytold/filmcraft)、[lightcraft](https://github.com/storytold/lightcraft)、[pdfcraft](https://github.com/storytold/pdfcraft)、[deckcraft](https://github.com/storytold/deckcraft)、[cadcraft](https://github.com/storytold/cadcraft)、[effectcraft](https://github.com/storytold/effectcraft)、[designcraft](https://github.com/storytold/designcraft)、[soundcraft](https://github.com/storytold/soundcraft)、[figcraft](https://github.com/storytold/figcraft) - `重写` 同系列的各款办公、设计和媒体软件重写，多数仍为 alpha 或 pre-alpha。WordCraft 的 AGENTS.md 明确禁止反汇编 Word 程序，属于黑盒重写，不是逆向。只有 FilmCraft 的 docs 写明"largely built by" Agent。同系列还有 [ArtCraft](https://github.com/storytold/artcraft) 本身（一个已有的 AI 创作应用，不是重写）。双协议 MIT OR Apache-2.0。
 - [AsyncFinn/rook](https://github.com/AsyncFinn/rook) - `重写` 用 Rust 重实现 Roblox 引擎，以 Studio 录制结果做一致性测试。早期开发中，Apache-2.0。
 - [tallowmere/free-heroes4](https://github.com/tallowmere/free-heroes4) - `重写` C++23 重实现《魔法门之英雄无敌 IV》引擎，需要 GOG 原版文件，尚未完成。GPL-3.0。

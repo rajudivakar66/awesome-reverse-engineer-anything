@@ -4,6 +4,8 @@
 
 Entries added in the past week, by the date each repo was created on GitHub. Dates may move when a repo is renamed or re-created.
 
+> Checked 2026-11-29: no entries have been added since 2026-10-26, so the table below is still the week of 2026-10-26.
+
 | Created    | Project                                                                        | Tag                  | What it is                                                                |
 | ---------- | ------------------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------- |
 | 2026-10-21 | [antirea](https://github.com/MockirDev/antirea)                                | AI-RE                | Skill that tells REA-style agents to stop                                 |
