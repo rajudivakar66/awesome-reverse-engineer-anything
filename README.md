@@ -6,7 +6,7 @@
 
 > Unofficial. Not affiliated with morluto/rea.
 
-**[Find a project by the app it replaces](docs/by-app.md)** · **[Did it really use REA?](docs/is-it-rea.md)** · **[Does REA help? The evidence](#does-rea-help-the-evidence)** · **[New this week](docs/new-this-week.md)** · **[Submit a case](https://github.com/AIshihzong/awesome-reverse-engineer-anything/issues/new?template=case.yml)**
+**[Find a project by the app it replaces](docs/by-app.md)** · **[Did it really use REA?](docs/is-it-rea.md)** · **[Does REA help? The evidence](#does-rea-help-the-evidence)** · **[New this week](docs/new-this-week.md)** · **[Submit a case](https://github.com/rajudivakar66/awesome-reverse-engineer-anything/issues/new?template=case.yml)**
 
 "REA" started as [morluto/rea](https://github.com/morluto/rea) (Reverse Engineer Anything, 385k+ stars as of 2026-10-26), an open-source MCP server and CLI (npm `rea-agents`) that lets coding agents inspect native binaries, Electron apps, .NET assemblies, APKs, firmware and websites without their source code, explain how a feature works with evidence, and rebuild it. REA itself does not decompile; it orchestrates Hopper, Ghidra, IDA and JADX for the agent.
 
@@ -43,7 +43,7 @@ The controlled tests of REA we know of, both by third parties:
 - [rea-lab](https://github.com/pablodiazjorge/rea-lab): five preregistered studies, 482 runs with Claude Code. None found a significant gain in solve rate with REA, and REA runs took about twice the time and cost. Details under [Guides and research](#guides-and-research).
 - [leanrea](https://github.com/aicodeking/leanrea): 36 runs against REA 6.5.0. A plain-CLI skill came close to REA's accuracy (74/75 against 75/75) with 38 % less wall time and 35 % less cost. Three reps per cell, one model, one machine.
 
-Ran your own comparison? [Submit it](https://github.com/AIshihzong/awesome-reverse-engineer-anything/issues/new?template=case.yml).
+Ran your own comparison? [Submit it](https://github.com/rajudivakar66/awesome-reverse-engineer-anything/issues/new?template=case.yml).
 
 ## Contents
 
